@@ -56,9 +56,9 @@ function renderizarProdutos(produtos){
 carregarProdutos();
 function renderizarCarrinho(){
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
-    let lista = document.getElementById("lista");
-    lista.innerHTML = ``;
-    let totalCarrinho = document.createElement("div");
+    let listaCarrinho = document.getElementById("lista-carrinho");
+    listaCarrinho.innerHTML = ``;
+    let totalCarrinho = document.getElementById("total-carrinho");
     totalCarrinho.classList.add("total");
     Object.keys(carrinho).forEach(produtoNome => {
         let produtoCarrinho = document.createElement("div");
@@ -71,7 +71,7 @@ function renderizarCarrinho(){
             <p>${produtoNome} x ${carrinho[produtoNome].quantidade} = R$${carrinho[produtoNome].total.toFixed(2)}</p>
             <button class="botao-remover" data-produto="${produtoNome}"><img src="imagens/lixeiraicon.png" alt="icone de lixeira"></button>
         `;
-        lista.appendChild(produtoCarrinho);
+        listaCarrinho.appendChild(produtoCarrinho);
     });
     let botoesRemover = document.querySelectorAll(".botao-remover");
     botoesRemover.forEach(botao => {
@@ -83,7 +83,6 @@ function renderizarCarrinho(){
     });
     let total = Object.values(carrinho).reduce((acumulador, valorAtual) => acumulador + valorAtual.total, 0);
     totalCarrinho.innerHTML = `<h2>Total = R$${total.toFixed(2)}</h2>`;
-    lista.appendChild(totalCarrinho);
 }
 const botoesFiltro = document.querySelectorAll(".botao-filtro");
 botoesFiltro.forEach(botao =>{
